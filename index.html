@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofia 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ffe6e6);
+    color: #333;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    margin-top: 40px;
+    font-size: 2.5em;
+    color: #d63384;
+  }
+
+  p {
+    font-size: 1.2em;
+    max-width: 600px;
+    margin: 20px auto;
+    line-height: 1.6;
+  }
+
+  /* Quadrado de fotos */
+  .slideshow {
+    width: 340px;
+    height: 340px;
+    margin: 40px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+  }
+
+  .slideshow img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+  }
+
+  .slideshow img.active {
+    opacity: 1;
+  }
+
+  /* Botão */
+  .btn {
+    display: inline-block;
+    background: #ff4d6d;
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+  }
+
+  .btn:hover {
+    background: #d63384;
+    transform: scale(1.05);
+  }
+
+  /* Texto final */
+  #resposta {
+    display: none;
+    font-size: 2em;
+    color: #d63384;
+    margin-top: 30px;
+    animation: aparecer 2s ease forwards;
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Corações */
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    color: #ff4d6d;
+    animation: subir 5s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes subir {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.8); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>💞 Sofia 💞</h1>
+
+  <p>
+    Amor, desde que você entrou na minha vida, tudo ficou mais leve, mais bonito e cheio de sentido.
+    Cada sorriso seu ilumina meus dias, e cada momento ao seu lado é um presente.
+    Você tem se tornado a pessoa mais especial pra mim, e eu quero continuar construindo essa história
+    com você — crescendo juntos, cuidando um do outro e criando lembranças lindas.
+    Que cada dia nosso seja repleto de carinho, risadas e amor sincero. 💕
+  </p>
+
+  <div class="slideshow">
+    <img src="foto1.jpg" class="active">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+  </div>
+
+  <h2>🌹 Sofia, você aceita namorar comigo? 🌹</h2>
+  <button class="btn" onclick="mostrarResposta()">Sim 💖</button>
+
+  <div id="resposta">Eu te amo amor da minha vida 😍💍</div>
+
+  <audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio :(
+  </audio>
+
+<script>
+  // Alternar fotos automaticamente
+  let index = 0;
+  const imagens = document.querySelectorAll(".slideshow img");
+
+  setInterval(() => {
+    imagens[index].classList.remove("active");
+    index = (index + 1) % imagens.length;
+    imagens[index].classList.add("active");
+  }, 3000);
+
+  // Mostrar resposta com animação e corações
+  function mostrarResposta() {
+    const resposta = document.getElementById("resposta");
+    resposta.style.display = "block";
+    resposta.style.opacity = "0";
+    resposta.style.animation = "none";
+    void resposta.offsetWidth;
+    resposta.style.animation = "aparecer 1.5s ease forwards";
+
+    // Gerar corações
+    for (let i = 0; i < 20; i++) {
+      criarCoracao();
+    }
+  }
+
+  function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+</script>
+
+</body>
+</html>
